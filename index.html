@@ -12,16 +12,16 @@
       --surface: #ffffff;
       --teal-dark: #183d43;
       --teal: #1e4b52;
+      --teal-soft: #2c646d;
       --teal-tint: #e6efef;
-      --teal-border: #c6d8da;
       --text: #1c282a;
       --text-muted: #526468;
       --border: #d8e1e2;
       --danger: #8b2e2e;
       --danger-bg: #f9eeee;
-      --danger-border: #e0b4b4;
+      --danger-border: #e5c3c3;
       --radius: 16px;
-      --shadow: 0 6px 20px rgba(24, 61, 67, 0.06);
+      --shadow: 0 8px 28px rgba(24, 61, 67, 0.08);
     }
 
     * {
@@ -37,57 +37,54 @@
     }
 
     body {
-      margin: 0;
-      padding: 20px 16px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.5;
-      min-height: 100vh;
+      padding: 24px 16px 40px;
     }
 
-    /* Contenedor principal: única columna vertical centrada */
     .app-container {
       width: 100%;
       max-width: 440px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      box-sizing: border-box;
     }
 
-    /* Encabezado / Marca */
+    /* Header & Logo */
     .brand {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 6px 0 4px;
+      padding: 8px 0 4px;
       cursor: pointer;
     }
 
-    .logo-circle {
-      width: 68px;
-      height: 68px;
+    .logo-wrap {
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       background-color: var(--teal);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(30, 75, 82, 0.22);
+      box-shadow: 0 8px 20px rgba(30, 75, 82, 0.22);
       margin-bottom: 12px;
       flex-shrink: 0;
     }
 
     .brand h1 {
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
       color: var(--teal-dark);
-      margin: 0;
     }
 
     .brand p {
@@ -96,19 +93,24 @@
       margin-top: 2px;
     }
 
-    /* Vistas */
+    /* Views */
     .view {
       display: none;
-      flex-direction: column;
-      gap: 16px;
       width: 100%;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeIn 0.25s ease;
     }
 
     .view.active {
       display: flex;
     }
 
-    /* Tarjetas */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .card {
       width: 100%;
       background: var(--surface);
@@ -116,25 +118,28 @@
       border-radius: var(--radius);
       padding: 20px 18px;
       box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
     }
 
     .intro-text {
       text-align: center;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 14px;
     }
 
-    /* Botones generales */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    /* Buttons */
     .btn {
       width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 15px 16px;
-      font-family: inherit;
+      padding: 16px 16px;
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
@@ -143,8 +148,9 @@
       align-items: flex-start;
       text-align: left;
       gap: 4px;
-      text-decoration: none;
       transition: transform 0.12s ease, background-color 0.2s ease;
+      text-decoration: none;
+      word-wrap: break-word;
     }
 
     .btn:active {
@@ -152,56 +158,75 @@
     }
 
     .btn-title {
-      font-size: 1.02rem;
+      font-size: 1.03rem;
       font-weight: 650;
       line-height: 1.3;
     }
 
     .btn-sub {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 400;
+      opacity: 0.9;
       line-height: 1.35;
-      opacity: 0.92;
     }
 
-    /* 1. Bajón / Saturación (Teal tint suave) */
-    .btn-down {
-      background-color: var(--teal-tint);
-      border: 1px solid var(--teal-border);
+    .btn-secondary {
+      background: var(--teal-tint);
       color: var(--teal-dark);
+      border: 1px solid #c6d8da;
     }
 
-    .btn-down:hover {
-      background-color: #dce8e8;
+    .btn-secondary:hover {
+      background: #dce8e8;
     }
 
-    /* 2. Alerta máxima / Pánico (Teal Petróleo sólido) */
-    .btn-panic {
-      background-color: var(--teal);
+    .btn-primary {
+      background: var(--teal);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(30, 75, 82, 0.2);
+      box-shadow: 0 6px 16px rgba(30, 75, 82, 0.2);
     }
 
-    .btn-panic:hover {
-      background-color: var(--teal-dark);
+    .btn-primary:hover {
+      background: var(--teal-dark);
     }
 
-    /* Separador Situación de riesgo */
+    .btn-outline {
+      background: transparent;
+      color: var(--teal);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    .btn-outline:hover {
+      background: var(--teal-tint);
+    }
+
+    .btn-center {
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Separated Crisis Section */
     .risk-divider {
       display: flex;
       align-items: center;
       gap: 10px;
+      margin: 6px 0 2px;
       width: 100%;
-      padding: 6px 2px 0;
     }
 
-    .risk-divider-line {
+    .risk-divider::before,
+    .risk-divider::after {
+      content: "";
       flex: 1;
       height: 1px;
-      background-color: var(--border);
+      background: var(--border);
     }
 
-    .risk-divider-text {
+    .risk-divider span {
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -210,206 +235,198 @@
       white-space: nowrap;
     }
 
-    /* 3. Riesgo de autolesión (Rojo sobrio) */
-    .btn-risk {
-      width: 100%;
-      background-color: var(--danger-bg);
-      border: 1px solid var(--danger-border);
+    .btn-danger {
+      background: var(--danger-bg);
       color: var(--danger);
-      border-radius: 14px;
-      padding: 15px 16px;
-      font-family: inherit;
-      cursor: pointer;
+      border: 1.5px solid var(--danger-border);
       display: flex;
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      text-align: left;
-      transition: transform 0.12s ease, background-color 0.2s ease;
+      padding: 16px;
     }
 
-    .btn-risk:hover {
-      background-color: #f3e0e0;
+    .btn-danger:hover {
+      background: #f3e0e0;
     }
 
-    .btn-risk:active {
-      transform: scale(0.985);
-    }
-
-    .btn-risk-content {
+    .btn-danger-text {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      flex: 1;
+      gap: 3px;
     }
 
-    .btn-risk-icon {
-      width: 24px;
-      height: 24px;
+    .btn-danger-icon {
       flex-shrink: 0;
-      color: var(--danger);
-    }
-
-    /* Botones secundarios y de navegación */
-    .btn-center {
-      align-items: center;
-      text-align: center;
-    }
-
-    .btn-outline {
-      width: 100%;
-      background-color: transparent;
-      color: var(--teal);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      transition: background-color 0.2s ease;
-    }
-
-    .btn-outline:hover {
-      background-color: var(--teal-tint);
-    }
-
-    .nav-row {
       display: flex;
-      flex-direction: row;
-      gap: 10px;
-      width: 100%;
-      margin-top: 6px;
-    }
-
-    .nav-row .btn,
-    .nav-row .btn-outline {
-      flex: 1;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 13px 12px;
     }
 
-    /* Pasos del protocolo */
+    /* Steps */
     .step-badge {
-      align-self: flex-start;
-      background-color: var(--teal-tint);
+      display: inline-block;
+      background: var(--teal-tint);
       color: var(--teal-dark);
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 99px;
-    }
-
-    .step-badge-danger {
-      background-color: var(--danger-bg);
-      color: var(--danger);
+      margin-bottom: 10px;
     }
 
     .step-title {
-      font-size: 1.22rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--teal-dark);
-      line-height: 1.3;
-    }
-
-    .step-title-danger {
-      color: var(--danger);
+      margin-bottom: 10px;
+      line-height: 1.25;
     }
 
     .step-body {
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       color: var(--text);
-      line-height: 1.55;
+      margin-bottom: 14px;
     }
 
     .mantra-box {
-      background-color: var(--teal-tint);
+      background: var(--teal-tint);
       border-left: 4px solid var(--teal);
-      border-radius: 10px;
       padding: 14px 16px;
-      font-size: 0.98rem;
+      border-radius: 10px;
+      font-size: 1.02rem;
       font-weight: 600;
       color: var(--teal-dark);
-      line-height: 1.45;
+      margin: 10px 0 18px;
     }
 
-    /* Barra de progreso */
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background-color: var(--teal-tint);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 4px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background-color: var(--teal);
-      border-radius: 99px;
-      transition: width 0.3s ease;
-    }
-
-    /* Círculo de respiración animado */
+    /* Breathing Circle */
     .breath-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px 0;
-      width: 100%;
+      margin: 18px 0 20px;
     }
 
     .breath-circle {
-      width: 112px;
-      height: 112px;
+      width: 118px;
+      height: 118px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(30, 75, 82, 0.72) 0%, rgba(24, 61, 67, 0.98) 100%);
+      background: radial-gradient(circle, rgba(44, 100, 109, 0.25) 0%, rgba(30, 75, 82, 0.92) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       text-align: center;
-      line-height: 1.25;
-      padding: 10px;
-      animation: breathe 8s ease-in-out infinite;
+      padding: 8px;
+      animation: breathe 9s ease-in-out infinite;
     }
 
     @keyframes breathe {
-      0%   { transform: scale(0.86); opacity: 0.85; }
-      35%  { transform: scale(1.1);  opacity: 1; }
-      100% { transform: scale(0.82); opacity: 0.82; }
+      0%   { transform: scale(0.84); opacity: 0.82; }
+      32%  { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(0.80); opacity: 0.78; }
     }
 
-    /* Líneas de emergencia */
-    .helpline-btn {
-      width: 100%;
+    .breath-caption {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .nav-row {
       display: flex;
-      flex-direction: row;
+      gap: 10px;
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .nav-row .btn {
+      flex: 1;
       align-items: center;
+      text-align: center;
+      padding: 14px;
+    }
+
+    /* Support / Payment */
+    .support-card h3 {
+      font-size: 1.12rem;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+
+    .support-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .pay-details {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pay-row {
+      display: flex;
       justify-content: space-between;
-      gap: 12px;
-      background-color: #ffffff;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .copy-btn {
+      background: var(--teal-tint);
+      color: var(--teal-dark);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.96);
+    }
+
+    .copied-toast {
+      font-size: 0.82rem;
+      color: var(--teal);
+      font-weight: 600;
+      text-align: center;
+      min-height: 18px;
+      margin-top: 6px;
+    }
+
+    /* Crisis Helplines */
+    .helpline-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
       border: 1px solid var(--danger-border);
       color: var(--danger);
       border-radius: 12px;
       padding: 14px 16px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .helpline-btn:hover {
-      background-color: var(--danger-bg);
+      margin-bottom: 10px;
+      gap: 10px;
     }
 
     .helpline-num {
@@ -418,93 +435,31 @@
       flex-shrink: 0;
     }
 
-    /* Datos de transferencia */
-    .pay-box {
-      width: 100%;
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.88rem;
-    }
-
-    .pay-row {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .pay-text {
-      color: var(--text);
-      word-break: break-all;
-      flex: 1;
-    }
-
-    .copy-btn {
-      background-color: var(--teal-tint);
-      color: var(--teal-dark);
-      border: 1px solid var(--teal-border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .copy-btn:active {
-      transform: scale(0.96);
-    }
-
-    .pay-holder {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-
-    .copied-toast {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--teal);
-      text-align: center;
-      min-height: 18px;
-    }
-
-    /* Aviso legal y footer */
+    /* Disclaimer & Footer */
     .disclaimer {
       font-size: 0.78rem;
       color: var(--text-muted);
       text-align: center;
-      padding: 2px 6px;
+      padding: 4px 8px;
       line-height: 1.45;
     }
 
-    .footer {
-      width: 100%;
+    .footer-links {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      padding: 12px 0 6px;
-      font-size: 0.85rem;
-      text-align: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      margin-top: 4px;
     }
 
-    .footer a {
+    .footer-links a {
       color: var(--teal);
       text-decoration: none;
       font-weight: 500;
     }
 
-    .footer a:hover {
+    .footer-links a:hover {
       text-decoration: underline;
     }
   </style>
@@ -512,205 +467,198 @@
 <body>
 
   <main class="app-container">
-
-    <!-- Header centrado con el símbolo minimalista -->
+    <!-- Encabezado con ícono -->
     <header class="brand" onclick="showView('home')" title="Volver al inicio">
-      <div class="logo-circle">
+      <div class="logo-wrap">
         <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="32" cy="32" r="22" stroke="#e6efef" stroke-width="1.6" stroke-opacity="0.92" />
-          <ellipse cx="32" cy="32" rx="16" ry="22" transform="rotate(-18 32 32)" stroke="#e6efef" stroke-width="1.1" stroke-opacity="0.5" />
-          <ellipse cx="32" cy="32" rx="16" ry="22" transform="rotate(18 32 32)" stroke="#e6efef" stroke-width="1.1" stroke-opacity="0.38" />
-          <line x1="32" y1="12" x2="32" y2="52" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.9" />
+          <circle cx="32" cy="32" r="22" stroke="#e6efef" stroke-width="1.6" stroke-opacity="0.9"/>
+          <ellipse cx="32" cy="32" rx="18" ry="22" transform="rotate(-18 32 32)" stroke="#e6efef" stroke-width="1.1" stroke-opacity="0.55"/>
+          <ellipse cx="32" cy="32" rx="18" ry="22" transform="rotate(18 32 32)" stroke="#e6efef" stroke-width="1.1" stroke-opacity="0.4"/>
+          <line x1="32" y1="13" x2="32" y2="51" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.85"/>
         </svg>
       </div>
       <h1>Punto Cero</h1>
       <p>Reseteá tu sistema. Recuperá tu centro.</p>
     </header>
 
-    <!-- VISTA INICIO: Ordenada de menor a mayor gravedad -->
+    <!-- VISTA PRINCIPAL: ORDEN DE MENOR A MAYOR GRAVEDAD -->
     <section id="view-home" class="view active">
       <div class="card">
         <p class="intro-text">Elegí lo que necesitás en este instante. Sin registro ni vueltas.</p>
+        <div class="btn-stack">
+          <button class="btn btn-secondary" onclick="startDown()">
+            <span class="btn-title">Bajón / Saturación / Bloqueo</span>
+            <span class="btn-sub">Frenar la mente y bajar el ritmo</span>
+          </button>
 
-        <!-- 1. Menor gravedad -->
-        <button type="button" class="btn btn-down" onclick="startDown()">
-          <span class="btn-title">Bajón / Saturación / Bloqueo</span>
-          <span class="btn-sub">Soltar la carga mental y ordenar el momento</span>
-        </button>
-
-        <!-- 2. Intervención media/aguda -->
-        <button type="button" class="btn btn-panic" onclick="startPanic()">
-          <span class="btn-title">Alerta máxima / Pánico ahora</span>
-          <span class="btn-sub">Desactivar la sensación de amenaza y volver a respirar</span>
-        </button>
-      </div>
-
-      <!-- Separador sutil -->
-      <div class="risk-divider">
-        <span class="risk-divider-line"></span>
-        <span class="risk-divider-text">Situación de riesgo</span>
-        <span class="risk-divider-line"></span>
-      </div>
-
-      <!-- 3. Riesgo de autolesión (separado en rojo sobrio) -->
-      <button type="button" class="btn-risk" onclick="showView('crisis')">
-        <div class="btn-risk-content">
-          <span class="btn-title">Riesgo de autolesión / Ayuda urgente</span>
-          <span class="btn-sub">Contención breve y líneas gratuitas de asistencia inmediata (135 / 911)</span>
+          <button class="btn btn-primary" onclick="startPanic()">
+            <span class="btn-title">Alerta máxima / Pánico ahora</span>
+            <span class="btn-sub">Bajar el pulso y recuperar el aire</span>
+          </button>
         </div>
-        <svg class="btn-risk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-          <line x1="12" y1="9" x2="12" y2="13" />
-          <line x1="12" y1="17" x2="12.01" y2="17" />
-        </svg>
+      </div>
+
+      <!-- Separador visual para Situación de Riesgo -->
+      <div class="risk-divider">
+        <span>Situación de riesgo</span>
+      </div>
+
+      <button class="btn btn-danger" onclick="showView('crisis')">
+        <span class="btn-danger-text">
+          <span class="btn-title">Riesgo de autolesión / Ayuda urgente</span>
+          <span class="btn-sub">Líneas gratuitas de emergencia (135 / 911)</span>
+        </span>
+        <span class="btn-danger-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
       </button>
 
       <p class="disclaimer">
-        Punto Cero es una guía digital de regulación y orden en el momento. No reemplaza la atención médica, psicológica ni psiquiátrica.
+        Punto Cero es una guía digital de regulación inmediata. No reemplaza la atención médica, psicológica ni psiquiátrica.
       </p>
     </section>
 
-    <!-- VISTA BAJÓN (Método 1: 3 pasos) -->
+    <!-- VISTA 1: PROTOCOLO BAJÓN / SATURACIÓN (INSTRUCTIVO) -->
     <section id="view-down" class="view">
       <div class="card">
-        <span id="down-badge" class="step-badge">Paso 1 de 3</span>
-        <h2 id="down-title" class="step-title"></h2>
-        <p id="down-body" class="step-body"></p>
+        <span class="step-badge" id="down-badge">Paso 1 de 3</span>
+        <h2 class="step-title" id="down-title"></h2>
+        <p class="step-body" id="down-body"></p>
         <div id="down-extra"></div>
 
-        <div class="progress-track">
-          <div id="down-progress" class="progress-fill" style="width: 33%;"></div>
-        </div>
-
         <div class="nav-row">
-          <button type="button" id="down-prev" class="btn-outline" onclick="prevDown()">Anterior</button>
-          <button type="button" id="down-next" class="btn btn-panic btn-center" onclick="nextDown()">Siguiente</button>
+          <button class="btn btn-outline" id="down-prev" onclick="prevDown()">Anterior</button>
+          <button class="btn btn-primary" id="down-next" onclick="nextDown()">Siguiente</button>
         </div>
       </div>
-
-      <button type="button" class="btn-outline" onclick="showView('home')">Volver al inicio</button>
+      <button class="btn btn-outline" onclick="showView('home')">Volver al inicio</button>
     </section>
 
-    <!-- VISTA PÁNICO (Método 2: 4 pasos) -->
+    <!-- VISTA 2: PROTOCOLO ALERTA MÁXIMA / PÁNICO (INSTRUCTIVO) -->
     <section id="view-panic" class="view">
       <div class="card">
-        <span id="panic-badge" class="step-badge">Paso 1 de 4</span>
-        <h2 id="panic-title" class="step-title"></h2>
-        <p id="panic-body" class="step-body"></p>
+        <span class="step-badge" id="panic-badge">Paso 1 de 4</span>
+        <h2 class="step-title" id="panic-title"></h2>
+        <p class="step-body" id="panic-body"></p>
         <div id="panic-extra"></div>
 
-        <div class="progress-track">
-          <div id="panic-progress" class="progress-fill" style="width: 25%;"></div>
-        </div>
-
         <div class="nav-row">
-          <button type="button" id="panic-prev" class="btn-outline" onclick="prevPanic()">Anterior</button>
-          <button type="button" id="panic-next" class="btn btn-panic btn-center" onclick="nextPanic()">Siguiente</button>
+          <button class="btn btn-outline" id="panic-prev" onclick="prevPanic()">Anterior</button>
+          <button class="btn btn-primary" id="panic-next" onclick="nextPanic()">Siguiente</button>
         </div>
       </div>
-
-      <button type="button" class="btn-outline" onclick="showView('home')">Volver al inicio</button>
+      <button class="btn btn-outline" onclick="showView('home')">Volver al inicio</button>
     </section>
 
-    <!-- VISTA RIESGO DE AUTOLESIÓN (SIN COBRO) -->
+    <!-- VISTA 3: RIESGO DE AUTOLESIÓN / AYUDA URGENTE (SIN COBRO) -->
     <section id="view-crisis" class="view">
       <div class="card" style="border-color: var(--danger-border);">
-        <span class="step-badge step-badge-danger">Asistencia inmediata</span>
-        <h2 class="step-title step-title-danger">No tenés que atravesar esto solo</h2>
+        <span class="step-badge" style="background: var(--danger-bg); color: var(--danger);">Asistencia inmediata</span>
+        <h2 class="step-title" style="color: var(--danger);">Llamá ahora</h2>
         <p class="step-body">
-          Si sentís riesgo de hacerte daño o no podés sostener lo que estás viviendo ahora, conectate de inmediato con alguien capacitado o con emergencias.
+          Alejate de cualquier objeto con el que puedas lastimarte y tocá uno de estos botones para hablar con alguien ahora mismo.
         </p>
 
         <a href="tel:135" class="helpline-btn">
           <span>Asistencia al Suicida (CABA / GBA)</span>
           <span class="helpline-num">135</span>
         </a>
-
         <a href="tel:911" class="helpline-btn">
           <span>Emergencias (Todo el país)</span>
           <span class="helpline-num">911</span>
         </a>
-      </div>
 
-      <button type="button" class="btn-outline" onclick="showView('home')">Volver al inicio</button>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-top:8px;">
+          Si tenés a alguien cerca, pedile que se quede con vos ahora.
+        </p>
+      </div>
+      <button class="btn btn-outline" onclick="showView('home')">Volver al inicio</button>
     </section>
 
-    <!-- VISTA CIERRE + MICROTRANSFERENCIA -->
+    <!-- VISTA CIERRE + MICROTRANSFERENCIA (SOLO TRAS BAJÓN O PÁNICO) -->
     <section id="view-end" class="view">
       <div class="card">
         <span class="step-badge">Cierre</span>
-        <h2 class="step-title">Ya bajaste un cambio</h2>
+        <h2 class="step-title">Listo por ahora</h2>
         <p class="step-body">
-          Tomá un sorbo de agua, soltá los hombros y date unos minutos sin exigirte resolver todo ya. Si sentís que el pico vuelve, podés repetir el recorrido cuando lo necesites.
+          Tomá un sorbo de agua y aflojá los hombros. Si necesitás volver a bajar el ritmo, repetí el recorrido.
         </p>
-        <button type="button" class="btn btn-down btn-center" onclick="showView('home')">Volver al inicio</button>
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="showView('home')">Volver al inicio</button>
+        </div>
       </div>
 
-      <div class="card">
-        <h3 class="step-title" style="font-size: 1.12rem;">¿Te sirvió este momento?</h3>
-        <p class="step-body" style="font-size: 0.92rem; color: var(--text-muted);">
+      <div class="card support-card">
+        <h3>¿Te sirvió este momento?</h3>
+        <p>
           El acceso a Punto Cero es libre y no se bloquea nunca. Si hoy te dio un respiro y querés ayudar a sostener esta herramienta, podés hacer un aporte simbólico de <strong>$2.500 (lo que sale un café)</strong> o el monto que quieras.
         </p>
 
-        <a href="https://mpago.la/2gCAaYm" target="_blank" rel="noopener noreferrer" class="btn btn-panic btn-center">
+        <a href="https://mpago.la/2gCAaYm" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-center">
           <span class="btn-title">Aportar $2.500 por Mercado Pago</span>
+          <span class="btn-sub">Abre el link seguro de pago</span>
         </a>
 
-        <div class="pay-box">
+        <div class="pay-details">
           <div class="pay-row">
-            <span class="pay-text"><strong>Alias:</strong> romeo.353</span>
-            <button type="button" class="copy-btn" onclick="copyText('romeo.353', 'Alias copiado')">Copiar</button>
+            <span><strong>Alias:</strong> romeo.353</span>
+            <button class="copy-btn" onclick="copyText('romeo.353', 'Alias copiado')">Copiar alias</button>
           </div>
           <div class="pay-row">
-            <span class="pay-text"><strong>CVU:</strong> 0000003100093046727789</span>
-            <button type="button" class="copy-btn" onclick="copyText('0000003100093046727789', 'CVU copiado')">Copiar</button>
+            <span><strong>CVU:</strong> 0000003100093046727789</span>
+            <button class="copy-btn" onclick="copyText('0000003100093046727789', 'CVU copiado')">Copiar CVU</button>
           </div>
-          <div class="pay-holder">
-            Titular: <strong>Cesar Adrian Lafourcade</strong>
+          <div style="font-size:0.82rem; color:var(--text-muted);">
+            Titular: Cesar Adrian Lafourcade
           </div>
         </div>
-
-        <div id="copied-toast" class="copied-toast"></div>
+        <div class="copied-toast" id="copied-toast"></div>
       </div>
     </section>
 
-    <!-- Footer limpio apilado y centrado -->
-    <footer class="footer">
+    <!-- Footer -->
+    <footer class="footer-links">
       <a href="https://wa.me/5492215994986" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      <a href="mailto:puntocero.zen@gmail.com">Correo: puntocero.zen@gmail.com</a>
+      <a href="mailto:puntocero.zen@gmail.com">puntocero.zen@gmail.com</a>
     </footer>
-
   </main>
 
   <script>
     const views = ['home', 'down', 'panic', 'crisis', 'end'];
 
     function showView(name) {
-      views.forEach(function (v) {
+      views.forEach(v => {
         const el = document.getElementById('view-' + v);
-        if (el) {
-          el.classList.toggle('active', v === name);
-        }
+        if (el) el.classList.toggle('active', v === name);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* Método 1: Bajón / Saturación (3 pasos) */
+    // Método 1: Bajón / Saturación / Bloqueo (100% instructivo)
     const downSteps = [
       {
-        title: "Soltá la carga por tres minutos",
-        body: "No hace falta resolver toda tu vida hoy ni contestar todos los problemas ahora. Por un instante, apoyá los pies firmes en el piso y dejá caer el peso de los hombros.",
+        title: "Frená el cuerpo",
+        body: "Dejá lo que estás haciendo. Apoyá los dos pies firmes en el piso, soltá los hombros hacia abajo y cerrá los ojos cinco segundos.",
         extra: ""
       },
       {
-        title: "Separá lo real del ruido",
-        body: "Cuando estás saturado, la mente mezcla lo urgente con lo imposible. Elegí una sola cosa concreta que esté pasando ahora mismo y dejá el resto en pausa.",
-        extra: '<div class="mantra-box">"No tengo que resolver todo ahora. Solo el próximo paso."</div>'
+        title: "Bajá la velocidad del aire",
+        body: "Seguí el círculo. Soltá el aire despacio y largo por la boca, como si soplaras por un sorbete. Cuando se vacíe, dejá que entre solo por la nariz. Repetilo tres veces.",
+        extra: `
+          <div class="breath-wrap">
+            <div class="breath-circle">Exhalá<br>largo</div>
+            <div class="breath-caption">Solo mirá y seguí el ritmo.</div>
+          </div>
+        `
       },
       {
-        title: "Volvé a tu eje",
-        body: "Tomá dos exhalaciones lentas y elegí una acción mínima y real para los próximos minutos: tomar un vaso de agua, cambiar de habitación o simplemente descansar la vista.",
-        extra: ""
+        title: "Un solo foco",
+        body: "Llevá toda tu atención a la planta de los pies tocando el suelo. Después tomá un vaso de agua y elegí una sola tarea mínima para hacer ahora.",
+        extra: `<div class="mantra-box">"Solo esto. Un paso a la vez."</div>`
       }
     ];
 
@@ -724,11 +672,10 @@
 
     function renderDown() {
       const s = downSteps[downIdx];
-      document.getElementById('down-badge').textContent = 'Paso ' + (downIdx + 1) + ' de ' + downSteps.length;
+      document.getElementById('down-badge').textContent = `Paso ${downIdx + 1} de ${downSteps.length}`;
       document.getElementById('down-title').textContent = s.title;
       document.getElementById('down-body').textContent = s.body;
       document.getElementById('down-extra').innerHTML = s.extra;
-      document.getElementById('down-progress').style.width = (((downIdx + 1) / downSteps.length) * 100) + '%';
       document.getElementById('down-prev').style.visibility = downIdx === 0 ? 'hidden' : 'visible';
       document.getElementById('down-next').textContent = downIdx === downSteps.length - 1 ? 'Finalizar' : 'Siguiente';
     }
@@ -749,26 +696,31 @@
       }
     }
 
-    /* Método 2: Alerta máxima / Pánico (4 pasos) */
+    // Método 2: Alerta máxima / Pánico (100% instructivo)
     const panicSteps = [
       {
-        title: "No te vas a morir",
-        body: "Sé lo que sentís: parece que el aire no alcanza y que el pecho va a explotar. No es un fallo de tu corazón, es una descarga de adrenalina. No sos vos, es tu sistema reaccionando por error. Esto tiene un principio y tiene un final.",
+        title: "Detenete ahora",
+        body: "Sentate o apoyate en una pared. Aflojá la mandíbula, dejá caer los hombros y mirá un punto fijo frente a vos.",
         extra: ""
       },
       {
-        title: "El vaciado: solo sacá el aire",
-        body: "No intentes meter aire a la fuerza. Solo ocupate de sacarlo. Soplá largo y fino, como si pasaras el aire por un sorbete. Vaciate. Dejá que el aire entre solo después, no lo busques.",
-        extra: '<div class="breath-wrap"><div class="breath-circle">Exhalá<br>largo</div></div>'
+        title: "Solo sacá el aire",
+        body: "No fuerces la entrada de aire. Soplá fino y largo siguiendo el círculo hasta vaciarte. Dejá que el aire entre solo después.",
+        extra: `
+          <div class="breath-wrap">
+            <div class="breath-circle">Exhalá<br>largo</div>
+            <div class="breath-caption">Más lento. Soltá todo el aire.</div>
+          </div>
+        `
       },
       {
-        title: "Mantra de realidad",
-        body: "Repetí conmigo en voz alta o en silencio, sin exigirte sentirte bien todavía:",
-        extra: '<div class="mantra-box">"Esto es una reacción química. Va a pasar. Mi cuerpo es fuerte y aguanta."</div>'
+        title: "Repetí esta orden",
+        body: "En voz alta o en silencio, sin agregar nada más:",
+        extra: `<div class="mantra-box">"Soltá el aire. Esto va a pasar. Mi cuerpo aguanta."</div>`
       },
       {
-        title: "Dejá que el cuerpo descargue",
-        body: "El llanto y el temblor son parte de la descarga. Dejá que el cuerpo se sacuda: es la forma en que suelta la presión. Mantené el foco solo en el aire que sale. Ya estás desactivando la alerta.",
+        title: "Hacé una descarga más",
+        body: "Hacé dos exhalaciones largas más mirando el punto fijo. Si el cuerpo tiembla, dejalo descargar. Tocá finalizar cuando baje un cambio.",
         extra: ""
       }
     ];
@@ -783,11 +735,10 @@
 
     function renderPanic() {
       const s = panicSteps[panicIdx];
-      document.getElementById('panic-badge').textContent = 'Paso ' + (panicIdx + 1) + ' de ' + panicSteps.length;
+      document.getElementById('panic-badge').textContent = `Paso ${panicIdx + 1} de ${panicSteps.length}`;
       document.getElementById('panic-title').textContent = s.title;
       document.getElementById('panic-body').textContent = s.body;
       document.getElementById('panic-extra').innerHTML = s.extra;
-      document.getElementById('panic-progress').style.width = (((panicIdx + 1) / panicSteps.length) * 100) + '%';
       document.getElementById('panic-prev').style.visibility = panicIdx === 0 ? 'hidden' : 'visible';
       document.getElementById('panic-next').textContent = panicIdx === panicSteps.length - 1 ? 'Finalizar' : 'Siguiente';
     }
@@ -808,32 +759,25 @@
       }
     }
 
-    /* Copiar al portapapeles */
+    // Copiar Alias / CVU
     function copyText(text, msg) {
-      try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg));
+      } else {
         const tmp = document.createElement('textarea');
         tmp.value = text;
-        tmp.style.position = 'fixed';
-        tmp.style.opacity = '0';
         document.body.appendChild(tmp);
-        tmp.focus();
         tmp.select();
         document.execCommand('copy');
         document.body.removeChild(tmp);
         showToast(msg);
-      } catch (e) {
-        showToast('No se pudo copiar');
       }
     }
 
-    let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('copied-toast');
       toast.textContent = msg;
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () {
-        toast.textContent = '';
-      }, 2400);
+      setTimeout(() => { toast.textContent = ''; }, 2400);
     }
   </script>
 </body>
